@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubrica contatti</title>
+    <link rel="stylesheet" href="rubrica.css">
+
+<!-- defer: il browser legge JS solo dopo aver letto tutto HTML -->
+    <script src="rubrica.js" defer></script>
+
+</head>
+<body>
+    <header class="topbar">
+        <h1>RUBRICA</h1>
+        <nav>
+            <a href="#contatti">Contatti</a>
+            <a href="#nuovo">Nuovo contatto</a>
+            <button id="tema" type="button">Tema scuro</button>
+        </nav>
+    </header>
+    <main>
+        <section id="contatti">
+            <h2>Contatti</h2>
+            <label for="cerca">cerca per nome o città</label>
+            <input type="search" id="cerca" placeholder="Esempio: Jonny">
+            <!-- role="status": gli screen reader leggono i cambiamenti di questo testo-->
+             <p id="stato" role="status">Caricamento...</p>
+             <div id="elenco" class="elenco"></div>  <!-- le card le crea Javascript-->
+        </section>
+
+        <section id="nuovo">
+            <h2>Nuovo contatto</h2>
+            <form id="modulo" class="modulo">
+                <div>
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input type="text" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="città">Città</label>
+                    <input type="text" id="citta" name="citta" required>                    
+                </div>
+                <button type="submit">Aggiungi contatto</button>
+            </form>
+        </section>
+    </main>
+
+    <footer><p>Progetto di prova finale HTML, CSS, JS</p></footer>
+</body>
+</html>

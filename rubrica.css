@@ -1,0 +1,120 @@
+*, *::before, *::after { box-sizing: border-box; } /*reset del box model*/
+
+/*Variabili: i colori si cambiano solo qua*/
+:root {
+    --sfondo: #f3f5f7;
+    --superficie: #ffffff;
+    --testo: #1c2530;
+    --attenuato: #5a6675;
+    --primario: #c15f32;
+    --bordo: #d9dee4;
+}
+
+/* Tema scuro: stessi nomi di variabile, valori diversi.
+    Javascript aggiunge la classe "scuro" al body e cambia tutto il sito.*/
+body.scuro {
+    --sfondo: #12171d;
+    --superficie: #1b222b;
+    --testo: #e8edf2;
+    --attenuato: #9aa7b5;
+    --bordo: #2c3641;
+}
+
+body{
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    background: var(--sfondo);
+    color: var(--testo);
+}
+
+/* FLEXBOX: barra in alto, titolo a sinistra e menu a destra*/
+.topbar {
+    display: flex;
+    justify-content: space-between;  /* lascia libera l'asse principale*/
+    align-items: center;
+    flex-wrap: wrap;        /* su schermi stretti vanno a capo*/
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--primario);
+    color: white;
+}
+.topbar h1{margin: 0; font-size: 1.5rem;}
+
+/* modifichiamo i tasti dei link alle altre pagine*/
+nav {display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;}
+nav a {color: white;}
+nav button{
+    font: inherit;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+main {max-width: 960px; margin: 0 auto; padding: 1.5rem;}
+section + section {margin-top: 2.5rem;} /*spazio tra sezioni consecutive*/
+
+label{display: block; margin-bottom: 0.25rem; font-weight: 600;}
+input{
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    border: 1px solid var(--bordo);
+    border-radius: 6px;
+    background: var(--superficie);
+    color: var(--testo);
+}
+#stato {color: var(--attenuato)}
+
+/*GRID: card in colonne che si adattano alla larghezza, senza media query*/
+.elenco{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+.card{
+    padding: 1rem;
+    background: var(--superficie);
+    border: 1ox solid var(--bordo);
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+.card:hover{ transform: translateY(-3px);}
+.card h3{margin: 0 0 0.25rem;}
+.card p{ margin: 0; color: var(--attenuato); overflow-wrap: anywhere;}
+
+/*Modulo: una colonna su telefono*/
+.modulo{display: grid; gap: 1rem; max-width: 640px;}
+.modulo button{
+    justify-self: start;
+    padding: 0.6rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 6px;
+    background: var(--primario);
+    color: white;
+    cursor: pointer;
+}
+
+footer{ padding: 1.5rem; text-align: center; color: var(--attenuato);}
+
+/* Focus visibile per chi naviga con tastiera*/
+:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px;}
+nav a:focus-visible, nav button:focus-visible {outline-color: white;}
+
+/*MEDIA QUERY mobile-first: dai tablet in su il modulo usa due colonne*/
+@media (min-width: 768px){
+    .modulo {grid-template-columns: 1fr 1fr;}
+    .modulo button{grid-column: 1/-1;}
+}
+
+/* Rispetta chi ha disattivato le animazioni nel sistema*/
+@media (prefers-reduced-motion: reduce){
+    .card{transition: none;}
+    .card:hover{transform: none;}
+}
+
